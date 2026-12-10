@@ -1,0 +1,61 @@
+Nõor Tech — site vitrine dynamique et assistant IA
+====================================================
+
+Projet amélioré sans modifier les codes couleur ni la palette d’origine : même valeurs CSS, même mode clair/sombre, mêmes visuels. Les images et le logo incorporés ont été extraits sans réencodage ; les visuels d’origine restent conservés dans assets/original/.
+
+NOUVEAUTÉS DE CETTE VERSION
+- Scènes 3D filaires animées (héros, section Menus QR, bloc Devis) en canvas natif, avec profondeur au scroll et parallaxe à la souris.
+- Animations 3D (inclinaison des cartes services, parallaxe du visuel héros, profondeur de la galerie) et transitions fluides, désactivées automatiquement si « mouvement réduit » est activé.
+- Démonstration interactive Menu QR (éditeur en direct, filtres, QR visuel généré côté client).
+- FAQ dynamique avec recherche, filtres par catégorie et accordéon.
+- Liens vers les réseaux sociaux (Facebook, Instagram, TikTok) dans le pied de page.
+- Guide de déploiement et hébergeur pas cher (voir DÉPLOIEMENT.md).
+- Compte-rendu des comptes sociaux à créer (voir COMPTES_SOCIAUX.md).
+
+ARCHITECTURE
+- index.html : structure sémantique, contenus, logo, navigation, FAQ, démo QR, formulaire, assistant.
+- assets/css/site.css : CSS séparé, rendu responsive, animations et raffinements sans nouvelle couleur.
+- assets/js/app.js : services dynamiques, slideshow, filtres, reveal, compteurs, thème, devis WhatsApp, chatbot, démo QR, FAQ dynamique.
+- assets/js/scene3d.js : scènes 3D filaires (icosaèdre, anneaux, particules) dessinées en canvas, sans dépendance.
+- assets/js/errors.js : gestion lisible et sécurisée des erreurs JS.
+- assets/img/ : logo, images extraites, visuels de services et slides ; assets/original/ : fichiers d’origine.
+- server.js : serveur statique sécurisé + API POST /api/chat + proxy LLM + GET /api/health.
+- package.json : commandes ; .env.example : configuration ; test/ : tests Node intégrés.
+- Aucune dépendance npm obligatoire ; Bootstrap n’est plus nécessaire (menu et FAQ natifs accessibles).
+
+COMMANDES
+1. Node.js 20+ recommandé (Node.js 22 testé).
+2. npm start  ou  node server.js
+3. Ouvrir http://localhost:3000
+4. npm run check
+5. npm test
+
+Contenu statique seul : ouvrir index.html fonctionne pour la présentation, mais les images relatives, API et LLM nécessitent le serveur (node server.js).
+
+CHATBOT : COMPORTEMENT
+- Sans clé LLM, aucune erreur bloquante : assistant local, recherche par service, réponses préécrites, FAQ, méthode, délais, contact, préparation de commande WhatsApp.
+- Avec backend LLM, réponses contextuelles dans la langue du client, historique borné, recommandation de service, une seule question utile, sources fiables uniquement, aucun prix/délai/garantie/adresse/référence inventé.
+- Marqueurs optionnels renvoyés par le LLM : [[DEVIS:id]] pour lancer un devis sur un service valide ; [[EQUIPE]] pour proposer l’équipe. Les autres balises sont retirées ; les réponses LLM sont insérées en texte, jamais en HTML.
+- Entrées validées (2000 caractères max), historique filtré, protections anti-injection, timeout, retries exponentiels + jitter, retry-after borné, erreurs provider masquées, rate limiting, concurrence bornée, annulation côté client.
+- Commandes WhatsApp préparées pour le 70 503 20 26 ; aucun envoi automatique sans action de l’utilisateur.
+
+CHATBOT LLM : CONFIGURATION
+Copier .env.example vers .env (ne jamais versionner .env ni diffuser les clés), puis renseigner :
+- LLM_PROVIDER=openai : API Chat Completions compatible ; LLM_PROVIDER=anthropic : API Messages ; alias claude accepté.
+- LLM_API_KEY=... : secret serveur uniquement, jamais exposé au navigateur.
+- LLM_MODEL=... : modèle autorisé par le fournisseur.
+- LLM_BASE_URL=... : facultatif ; passerelle compatible, OpenAI ou Anthropic. HTTPS requis hors localhost.
+- LLM_TIMEOUT_MS=25000 (3000–60000)
+- LLM_MAX_RETRIES=2 (0–4)
+- LLM_MAX_TOKENS=700 (128–1500)
+- LLM_TEMPERATURE=0.25 (0–1)
+- CHAT_RATE_LIMIT=24 ; CHAT_RATE_WINDOW_MS=60000
+- ALLOWED_ORIGINS=https://votre-domaine.example : origines cross-origin séparées par virgules ; vide = même origine.
+
+SÉCURITÉ
+CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP/CORP, HSTS ; chemins statiques restreints ; blocage ../ et dotfiles ; origin check ; JSON borné ; HTML user-generated échappé ; LLM rendu en textContent. Ne pas placer de secrets dans le ZIP public.
+
+CONTACT
+Téléphone / WhatsApp : 70 503 20 26
+Email : nooramirtech@gmail.com
+Site : Nõor Tech — agence digitale et impression.

@@ -1,0 +1,16 @@
+{
+  "name": "noortech-projet-ameliore",
+  "version": "2.0.0",
+  "description": "Site vitrine Nõor Tech dynamique avec assistant IA LLM sécurisé et fallback local",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "build": "node build.js",
+    "check": "node --check server.js && node --check assets/js/app.js && node --check assets/js/errors.js && node --check assets/js/scene3d.js",
+    "test": "node --test test/*.test.js"
+  }
+}
