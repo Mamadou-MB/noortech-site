@@ -49,11 +49,37 @@ Dans l'interface DNS de votre registraire, pointez votre domaine vers l'adresse 
 ### 6. HTTPS (SSL)
 Tous les hébergeurs cités incluent un certificat SSL gratuit (Let's Encrypt). Activez-le dans le panneau de contrôle.
 
-## Option gratuite (si vous ne voulez pas payer)
-Si vous n'avez pas encore de budget :
-- **Netlify** ou **Vercel** : hébergement statique gratuit, domaine `monsite.netlify.app`
-- **GitHub Pages** : gratuit avec un dépôt public GitHub
-- Limitation : le chatbot LLM ne fonctionnera pas sans `server.js` (seule la version de repli local sera active)
+## Option gratuite : Netlify (recommandé)
+
+Le site est un site statique : il fonctionne sur Netlify sans serveur Node.
+L'assistant reste utilisable en mode **« réponses guidées »** côté navigateur ;
+seul le LLM (qui nécessite `server.js` et une clé API) est désactivé.
+
+- **Dépôt GitHub** : https://github.com/Mamadou-MB/noortech-site
+- **Build** : `node build.js` (génère `dist/`)
+- **Dossier publié** : `dist/`
+- **Configuration** : `netlify.toml` (build, dossier publié, en-têtes de sécurité)
+
+### Déploiement continu via GitHub
+
+1. Sur Netlify : **Add new site → Import an existing project → GitHub**.
+2. Choisir le dépôt `noortech-site`.
+3. Build command : `node build.js` — Publish directory : `dist`.
+4. Déployer : chaque `git push` sur `main` republie automatiquement le site.
+
+### Déploiement manuel par CLI
+
+```bash
+npm run build
+npx netlify-cli deploy --prod --dir=dist
+```
+
+## Hébergement Node (LLM actif)
+
+Pour activer l'assistant LLM, hébergez l'application Node complète
+(`server.js`) sur un service compatible, par exemple Render, Railway ou un VPS,
+puis configurez les variables d'environnement décrites dans `.env.example`
+(`LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`).
 
 ## Coût estimé première année (Sénégal)
 
