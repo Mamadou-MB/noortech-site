@@ -55,7 +55,9 @@ Le site est un site statique : il fonctionne sur Vercel sans serveur Node.
 L'assistant reste utilisable en mode **« réponses guidées »** côté navigateur ;
 seul le LLM (qui nécessite `server.js` et une clé API) est désactivé.
 
-- **Site en production** : https://noortech-site.vercel.app
+- **Site en production (URL principale)** : https://noortech-tech.vercel.app
+- **Autres adresses actives** : https://noor-tech.vercel.app et https://noortech-site.vercel.app
+- **Attention** : https://noortech.vercel.app appartient à un autre projet (impossible à récupérer).
 - **Dépôt GitHub** : https://github.com/Mamadou-MB/noortech-site
 - **Build** : `node build.js` (génère `dist/`)
 - **Dossier publié** : `dist/`

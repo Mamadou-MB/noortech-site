@@ -6,7 +6,7 @@ const path = require("path");
 const ROOT = __dirname;
 const DIST = path.join(ROOT, "dist");
 
-const FILES = ["index.html", "LISEZMOI.txt"];
+const FILES = ["index.html", "LISEZMOI.txt", "robots.txt", "sitemap.xml"];
 const DIRS = ["assets/css", "assets/img", "assets/js"];
 
 fs.rmSync(DIST, { recursive: true, force: true });
