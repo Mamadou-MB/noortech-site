@@ -1,0 +1,6 @@
+server.js
+test/
+.env
+.env.*
+*.log
+dist/

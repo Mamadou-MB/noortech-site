@@ -49,30 +49,36 @@ Dans l'interface DNS de votre registraire, pointez votre domaine vers l'adresse 
 ### 6. HTTPS (SSL)
 Tous les hébergeurs cités incluent un certificat SSL gratuit (Let's Encrypt). Activez-le dans le panneau de contrôle.
 
-## Option gratuite : Netlify (recommandé)
+## Option gratuite : Vercel (recommandé)
 
-Le site est un site statique : il fonctionne sur Netlify sans serveur Node.
+Le site est un site statique : il fonctionne sur Vercel sans serveur Node.
 L'assistant reste utilisable en mode **« réponses guidées »** côté navigateur ;
 seul le LLM (qui nécessite `server.js` et une clé API) est désactivé.
 
+- **Site en production** : https://noortech-site.vercel.app
 - **Dépôt GitHub** : https://github.com/Mamadou-MB/noortech-site
 - **Build** : `node build.js` (génère `dist/`)
 - **Dossier publié** : `dist/`
-- **Configuration** : `netlify.toml` (build, dossier publié, en-têtes de sécurité)
+- **Configuration** : `vercel.json` (build, dossier publié, en-têtes de sécurité, cache)
+- **Pas de badge** ajouté par Vercel sur le plan gratuit.
 
 ### Déploiement continu via GitHub
 
-1. Sur Netlify : **Add new site → Import an existing project → GitHub**.
+1. Sur Vercel : **Add New → Project → Import Git Repository**.
 2. Choisir le dépôt `noortech-site`.
-3. Build command : `node build.js` — Publish directory : `dist`.
+3. Framework Preset : **Other** — Build Command : `node build.js` — Output Directory : `dist`.
 4. Déployer : chaque `git push` sur `main` republie automatiquement le site.
 
 ### Déploiement manuel par CLI
 
 ```bash
 npm run build
-npx netlify-cli deploy --prod --dir=dist
+npx vercel --prod
 ```
+
+Le site statique n'expose pas `/api/chat` ni `/api/health` : leur absence est
+tolérée, l'assistant bascule automatiquement en mode « réponses guidées ».
+Pour un assistant LLM en production, voir la section « Hébergement Node ».
 
 ## Hébergement Node (LLM actif)
 

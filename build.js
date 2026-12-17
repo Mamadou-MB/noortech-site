@@ -1,4 +1,4 @@
-/* Génère le dossier `dist/` publié sur Netlify.
+/* Génère le dossier `dist/` publié sur Vercel (ou tout hébergeur statique).
    N'inclut que les fichiers réellement servis au public. */
 const fs = require("fs");
 const path = require("path");
