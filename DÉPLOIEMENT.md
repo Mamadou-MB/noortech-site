@@ -61,6 +61,7 @@ seul le LLM (qui nécessite `server.js` et une clé API) est désactivé.
 - **Dossier publié** : `dist/`
 - **Configuration** : `vercel.json` (build, dossier publié, en-têtes de sécurité, cache)
 - **Pas de badge** ajouté par Vercel sur le plan gratuit.
+- **Ancienne URL Netlify** : https://noortech-site.netlify.app redirige en 301 vers https://noortech-site.vercel.app (règle _redirects déployée sur Netlify), pour que les anciens QR codes continuent d'ouvrir le site Vercel.
 
 ### Déploiement continu via GitHub
 
